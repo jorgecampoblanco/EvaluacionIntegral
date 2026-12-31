@@ -1,3 +1,15 @@
+# Épico — Fotografía y producción audiovisual
+
+Abre `index.html` en un navegador moderno. Las imágenes, los estilos y los controles funcionan localmente, sin instalar paquetes ni cargar scripts externos.
+
+- Usa las flechas de la portada y abre una foto del portafolio. En la vista ampliada puedes cambiar de imagen con ← y → o salir con Escape.
+- Selecciona un servicio y prepara un mensaje. El formulario permite copiar un borrador. No envía datos ni confirma reservas. Para habilitar el envío hace falta configurar un canal del estudio.
+- Consulta el equipo, los testimonios y las preguntas frecuentes.
+
+## Registro de la entrega académica original
+
+La documentación histórica describe la versión anterior. Esta actualización utiliza JavaScript nativo y CSS Grid.
+
 Épico - Productora Audiovisual
 
 Sitio web desarrollado como proyecto final para el curso, cumpliendo con los requisitos de diseño visual, estructura, animaciones, plugin jQuery, diseño responsive y publicación.
@@ -25,3 +37,4 @@ Se añadieron tres nuevas animaciones CSS (rebotarHero, equipoFadeUp, vibrar)
 Se ajustó el orden de carga de scripts (jQuery antes de Slick) y se validó el scroll suave para enlaces internos, garantizando compatibilidad y rendimiento en todos los dispositivos.
 
 Este proyecto representó una valiosa oportunidad para aplicar los conocimientos adquiridos durante el curso, combinando diseño, estructura, animaciones y funcionalidad en un sitio web completo. Agradezco el tiempo y las recomendaciones brindadas por el docente, que fueron fundamentales para mejorar el resultado final.
+
