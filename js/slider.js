@@ -18,6 +18,10 @@ function carousel(name, items, image) {
   const controls = select(name);
   function move(step) {
     current = (current + step + items.length) % items.length;
+    controls.style.setProperty(
+      "--progress",
+      (100 * (current + 1)) / items.length + "%",
+    );
     image.src = items[current].src;
     image.alt = items[current].alt;
     controls.querySelector("span").textContent =
@@ -27,6 +31,28 @@ function carousel(name, items, image) {
   }
   controls.firstElementChild.onclick = () => move(-1);
   controls.lastElementChild.onclick = () => move(1);
+  const surface = name === "#hero" ? select("#inicio") : image;
+  let origin;
+  surface.addEventListener(
+    "touchstart",
+    (event) => {
+      origin = event.touches.length === 1 ? event.touches[0] : null;
+    },
+    { passive: true },
+  );
+  surface.addEventListener(
+    "touchend",
+    (event) => {
+      if (!origin || event.touches.length) return;
+      const end = event.changedTouches[0];
+      const dx = end.clientX - origin.clientX;
+      const dy = end.clientY - origin.clientY;
+      origin = null;
+      if (Math.abs(dx) > 55 && Math.abs(dx) > 2 * Math.abs(dy))
+        move(dx < 0 ? 1 : -1);
+    },
+    { passive: true },
+  );
   return {
     move,
     show(index) {
@@ -34,13 +60,17 @@ function carousel(name, items, image) {
     },
   };
 }
-carousel(
+const hero = carousel(
   "#hero",
   ["portafolio/evento1", "portafolio/evento3", "portafolio/evento8"].map(
     (path) => ({ src: "img/" + path + ".jpg", alt: "" }),
   ),
   select("#cover"),
 );
+select("#hero").onkeydown = (event) => {
+  if (event.key === "ArrowRight") hero.move(1);
+  if (event.key === "ArrowLeft") hero.move(-1);
+};
 const modal = select("dialog"),
   gallery = carousel(
     "#viewer",
